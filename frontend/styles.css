@@ -1,0 +1,251 @@
+:root {
+  color-scheme: dark;
+  font-family: 'SF Pro Text', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0b101c;
+  color: #f4f5fa;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem clamp(1.5rem, 4vw, 4rem);
+  background: rgba(24, 30, 49, 0.9);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 1.5rem;
+}
+
+.app-header h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+}
+
+.app-header p {
+  margin: 0;
+  color: #a9b2cf;
+  max-width: 38ch;
+  line-height: 1.5;
+}
+
+#run-button {
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #4fa7ff, #8a6dff);
+  color: #05070e;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow: 0 12px 24px rgba(83, 138, 255, 0.35);
+}
+
+#run-button:hover {
+  transform: translateY(-2px);
+}
+
+.layout {
+  flex: 1;
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem clamp(1.5rem, 4vw, 4rem) 3rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.panel {
+  background: rgba(19, 24, 38, 0.92);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 1.5rem;
+  box-shadow: 0 24px 42px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.hint {
+  margin: 0;
+  color: #8b93ab;
+  font-size: 0.9rem;
+}
+
+textarea#code {
+  min-height: 320px;
+  font-family: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace;
+  font-size: 0.92rem;
+  padding: 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 14, 26, 0.9);
+  color: inherit;
+  resize: vertical;
+}
+
+textarea#code:focus,
+textarea#price-data:focus,
+input:focus {
+  outline: none;
+  border-color: #5e89ff;
+  box-shadow: 0 0 0 1px rgba(94, 137, 255, 0.4);
+}
+
+.form-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.form-grid label {
+  font-size: 0.9rem;
+  color: #c5cbde;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-grid input,
+.form-grid textarea {
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(12, 16, 28, 0.85);
+  color: inherit;
+  font-size: 0.95rem;
+}
+
+.form-grid textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.status {
+  min-height: 1.2rem;
+  font-size: 0.95rem;
+  color: #8b93ab;
+}
+
+.status.error {
+  color: #ff7782;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.summary-card {
+  background: rgba(12, 18, 34, 0.85);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 0.9rem 1rem;
+}
+
+.summary-card span {
+  display: block;
+  color: #8b93ab;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.35rem;
+}
+
+.summary-card strong {
+  font-size: 1.1rem;
+}
+
+.runs {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.run-card {
+  background: rgba(9, 13, 24, 0.9);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.run-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.6rem;
+}
+
+.run-card header h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+}
+
+.metric {
+  background: rgba(16, 20, 34, 0.9);
+  border-radius: 12px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.metric span {
+  display: block;
+  color: #7f879d;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+
+.metric strong {
+  font-size: 1rem;
+}
+
+.app-footer {
+  padding: 1.5rem;
+  text-align: center;
+  color: #8087a3;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(12, 16, 28, 0.9);
+  font-size: 0.85rem;
+}
+
+code {
+  background: rgba(47, 60, 107, 0.28);
+  padding: 0.15rem 0.35rem;
+  border-radius: 6px;
+}
+
+@media (max-width: 960px) {
+  .span-2 {
+    grid-column: 1 / -1;
+  }
+
+  #run-button {
+    align-self: flex-start;
+  }
+}

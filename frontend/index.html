@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quant Strategy Sandbox</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>Quant Strategy Sandbox</h1>
+        <p>
+          Paste your Python strategy, configure a Monte Carlo experiment, and evaluate performance metrics via the built-in API.
+        </p>
+      </div>
+      <button id="run-button" form="run-form" type="submit">Run Backtest</button>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Strategy Code</h2>
+        <p class="hint">Required entry point: <code>strategy(prices, context)</code> → list of daily weights.</p>
+        <textarea id="code" spellcheck="false"></textarea>
+      </section>
+
+      <section class="panel">
+        <h2>Simulation Settings</h2>
+        <form id="run-form" class="form-grid">
+          <label>
+            Monte Carlo runs
+            <input id="runs" type="number" min="1" max="200" value="10" />
+          </label>
+          <label>
+            Path length (days)
+            <input id="path-length" type="number" min="10" max="2000" value="252" />
+          </label>
+          <label>
+            Drift (μ)
+            <input id="mu" type="number" step="0.01" value="0.12" />
+          </label>
+          <label>
+            Volatility (σ)
+            <input id="sigma" type="number" step="0.01" value="0.25" />
+          </label>
+          <label>
+            Initial capital ($)
+            <input id="capital" type="number" step="1000" value="100000" />
+          </label>
+          <label>
+            Start price
+            <input id="start-price" type="number" step="0.1" value="100" />
+          </label>
+          <label>
+            Transaction cost
+            <input id="transaction-cost" type="number" step="0.0001" value="0.0005" />
+          </label>
+          <label>
+            Base seed (optional)
+            <input id="seed" type="number" placeholder="None" />
+          </label>
+          <label class="full-width">
+            Price series (comma-separated, optional)
+            <textarea id="price-data" placeholder="e.g. 100,101,102"></textarea>
+          </label>
+        </form>
+      </section>
+
+      <section class="panel span-2">
+        <h2>Results</h2>
+        <div id="status" class="status"></div>
+        <div id="summary" class="summary"></div>
+        <div id="runs" class="runs"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Run <code>uvicorn backend.main:app --reload</code> and open this page to iterate on your strategies locally.</p>
+    </footer>
+
+    <script src="/static/app.js" type="module"></script>
+  </body>
+</html>
